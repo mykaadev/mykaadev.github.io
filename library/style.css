@@ -2906,7 +2906,7 @@ proportions of the desktop. Only the parts that need a phone layout get their ow
 }
 
 /*---------------------------------------------
-Moon banner on the home page
+Moon banner on the home page: the engine's splash screen, playing
 ---------------------------------------------*/
 
 /* The banner comes into view under the introduction */
@@ -2918,73 +2918,57 @@ Moon banner on the home page
 #main-body a.moon-banner:visited {
     position: relative;
     display: block;
-    height: 430px;
+    height: 400px;
     margin-bottom: 64px;
     overflow: hidden;
-    border: 2px solid transparent;
+    border: 2px solid #23272f;
     border-radius: 8px;
-    background: #000000;
+    background: #111317;
     color: #e4e7ec;
-    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.25));
-    transition: border-color ease-in-out 0.2s;
-}
-
-/* The picture fades into the black sky above it */
-#main-body a.moon-banner::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 300px;
-    background: url("/resources/images/projects/moon/outpost-1920.webp") 47% 100% / auto 100% no-repeat;
-    mask-image: linear-gradient(to bottom, transparent, #000000 14%);
-    transform-origin: 47% 80%;
-    transition: transform ease-out 1.2s;
+    box-shadow: 0 0 60px rgba(134, 169, 244, 0.14);
+    transition: border-color ease-in-out 0.2s, box-shadow ease-in-out 0.4s;
 }
 
 #main-body a.moon-banner:hover,
 #main-body a.moon-banner:active {
-    background: #000000;
+    background: #111317;
     border-color: #f03a6c;
     color: #e4e7ec;
+    box-shadow: 0 0 80px rgba(134, 169, 244, 0.28);
+}
+
+.moon-banner .moon-splash {
+    position: absolute;
+    inset: 0;
 }
 
 .moon-banner-text {
-    position: relative;
+    position: absolute;
+    inset: auto 28px 26px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    height: 100%;
-    box-sizing: border-box;
-    padding: 22px 26px;
-}
-
-.moon-banner-name {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 60px;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -1px;
-}
-
-.moon-banner-name svg {
-    width: 56px;
-    height: 56px;
-    overflow: visible;
-    fill: #86a9f4;
-    filter: drop-shadow(0 0 10px rgba(134, 169, 244, 0.7));
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 20px;
 }
 
 .moon-banner-line {
-    margin-top: 12px;
+    display: block;
     font-size: 18px;
-    color: #c5cad3;
+    color: #e4e7ec;
+}
+
+.moon-banner-status {
+    display: block;
+    min-height: 1.4em;
+    margin-top: 4px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: #858d9b;
 }
 
 .moon-banner-go {
-    margin-top: auto;
-    padding: 9px 18px;
+    padding: 10px 20px;
     border-radius: 6px;
     background: #86a9f4;
     color: #0d1015;
@@ -2992,20 +2976,29 @@ Moon banner on the home page
     transition: background ease-in-out 0.2s;
 }
 
+.moon-banner-go::after {
+    content: " \2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform ease-out 0.2s;
+}
+
 a.moon-banner:hover .moon-banner-go {
     background: #f03a6c;
     color: #ffffff;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    #main-body a.moon-banner:hover::before {
-        transform: scale(1.04);
-    }
+a.moon-banner:hover .moon-banner-go::after {
+    transform: translateX(5px);
 }
 
 @media only screen and (max-width: 650px) {
     #main-body a.moon-banner,
     #main-body a.moon-banner:visited {
-        height: 420px;
+        height: 440px;
+    }
+
+    .moon-banner .moon-splash-banner .mark {
+        bottom: 32%;
     }
 }

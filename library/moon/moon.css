@@ -1,6 +1,4 @@
-/* The moon page: the site's own layout in the engine's colors, and the splash */
-@font-face { font-family: "Inter"; src: url("/resources/fonts/Inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("/resources/fonts/JetBrainsMono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+/* The moon page: the site's own layout in the engine's colors */
 
 /* ---- Colors */
 
@@ -51,24 +49,3 @@ hr { border-top-color: #2b303a; }
 
 /* While a route is open, the page starts at the route */
 .moon-route #page-title-parent, .moon-route .project-meta { display: none; }
-
-/* ---- Splash. --u is one pixel of its design, which is 600 by 250 */
-
-#moon-splash { --u: max(1.15px, min(100vw / 600, 100vh / 250)); --small: clamp(12px, 5px + var(--u) * 4, 17px);
-    position: fixed; z-index: 1000; inset: 0; overflow: hidden; cursor: pointer; background: #111317 radial-gradient(ellipse at 30% 20%, #1a1e26 0, #111317 62%); color: #e4e7ec; font: 400 var(--small)/1.3 "Inter", system-ui, sans-serif; }
-#moon-splash .star { position: absolute; border-radius: 50%; background: #c9d6f5; }
-#moon-splash .ridge { position: absolute; left: 0; bottom: 0; width: 100%; height: 52%; }
-#moon-splash .kind { position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 8px; font-size: .9em; font-weight: 600; letter-spacing: .04em; color: #a9c2f8; }
-#moon-splash .kind::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
-#moon-splash .corner { position: absolute; right: 28px; top: 24px; font-size: .9em; letter-spacing: .02em; color: #858d9b; }
-#moon-splash .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 12); }
-#moon-splash .mark svg { width: calc(var(--u) * 50); height: calc(var(--u) * 50); flex: none; overflow: visible; }
-#moon-splash .word { display: flex; font-size: calc(var(--u) * 44); font-weight: 600; letter-spacing: -0.02em; line-height: 1; padding-bottom: calc(var(--u) * 5); }
-#moon-splash .word span { display: inline-block; }
-#moon-splash .foot { position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; align-items: flex-end; gap: 16px; }
-#moon-splash .about { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-#moon-splash .about span { font-weight: 400; color: #858d9b; }
-#moon-splash .status, #moon-splash .percent { font: 400 .92em "JetBrains Mono", monospace; color: #a0a7b4; }
-#moon-splash .status { color: #858d9b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#moon-splash .track { position: absolute; inset: auto 0 0; height: 3px; background: #1d2027; }
-#moon-splash .track div { width: 0; height: 100%; background: #86a9f4; box-shadow: 0 0 8px #86a9f4; }

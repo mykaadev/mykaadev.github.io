@@ -3,6 +3,7 @@ layout: content_page
 title: Projects
 nav: projects
 permalink: /projects/
+page_styles: [/library/moon/splash.css]
 hero_image: /resources/images/common/unfurl_portfolio.webp
 hero_title: Projects
 hero_subtitle: Software, games, translations, and other things I build.
@@ -27,7 +28,11 @@ show_contact: true
   {% for project in projects %}
     {% assign project_image = project.thumbnail | default: '/resources/images/common/unfurl_portfolio.webp' %}
     <a class="project-card" href="{{ project.url | relative_url }}" data-type="{{ project.type | slugify }}">
+      {% if project.card == 'moon-splash' %}
+      <span class="project-card-image moon-splash moon-splash-card" data-moon-splash="card" aria-hidden="true"></span>
+      {% else %}
       <img class="project-card-image" src="{{ project_image | relative_url }}" alt="" loading="lazy" />
+      {% endif %}
       <div class="project-card-body">
         <div class="project-tags">
           {% if project.type %}<span class="project-tag project-tag-type">{{ project.type }}</span>{% endif %}
@@ -58,3 +63,4 @@ show_contact: true
     });
   })();
 </script>
+<script defer src="{{ '/library/moon/splash.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

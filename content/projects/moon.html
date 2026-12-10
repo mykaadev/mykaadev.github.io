@@ -14,8 +14,9 @@ thumbnail: /resources/images/projects/moon/card.webp
 meta_description: "moon is a game engine written from scratch in C++. Follow its real source code, from main() to the pixels on the screen."
 og_title: "moon, a game engine"
 og_image: /resources/images/projects/moon/card.jpg
-page_style: /library/moon/moon.css
-page_script: /library/moon/splash.js
+page_styles: [/library/moon/moon.css, /library/moon/splash.css]
+opening: true
+card: moon-splash
 ---
 {% assign version = site.time | date: '%s' %}
 <div id="moon-tour" data-tour="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}" data-style="{{ '/library/moon/tour.css' | relative_url }}?v={{ version }}"></div>
@@ -23,11 +24,10 @@ page_script: /library/moon/splash.js
 <template id="moon-tour-page">
   <div id="home">
     <h2 class="head">How moon works</h2>
-    <p class="lead">Every route starts at main() and ends at the thing you want to understand. Pick one and follow it stop by stop, in the real code. Routes share stops, so you can change line on the way.</p>
+    <p class="lead">Every route starts at main() and ends at one part of the engine. Pick one and follow it through the real code.</p>
     <p class="fresh" id="fresh"></p>
     <div class="bar"><input id="q" type="search" placeholder="Find a function, file or topic" aria-label="Find a function, file or topic"><div class="key" id="key"></div></div>
     <div id="lines"></div><ul class="hits" id="hits" hidden></ul>
-    <section class="ue" id="ue"><h2>If you know Unreal</h2><dl id="uel"></dl></section>
   </div>
   <div id="route" hidden></div>
 </template>

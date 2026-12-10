@@ -1,10 +1,11 @@
-<a class="moon-banner" href="{{ '/moon/' | relative_url }}">
+<a class="moon-banner" href="{{ '/moon/' | relative_url }}" aria-label="moon, my own game engine, written from scratch in C++. Explore the engine.">
+  <span class="moon-splash moon-splash-banner" data-moon-splash="banner" data-status=".moon-banner-status" aria-hidden="true"></span>
   <span class="moon-banner-text">
-    <span class="moon-banner-name">
-      <svg viewBox="3.32 3.68 17 17" aria-hidden="true"><path d="M9.50 4.00A8.5 8.5 0 1 0 20.00 14.50A7.425 7.425 0 1 1 9.50 4.00Z"/></svg>
-      <span>moon</span>
+    <span>
+      <span class="moon-banner-line">My own game engine, written from scratch in C++.</span>
+      <span class="moon-banner-status" aria-hidden="true"></span>
     </span>
-    <span class="moon-banner-line">My own game engine, written from scratch in C++.</span>
     <span class="moon-banner-go">Explore the engine</span>
   </span>
 </a>
+<script defer src="{{ '/library/moon/splash.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

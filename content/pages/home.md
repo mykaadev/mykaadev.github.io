@@ -3,6 +3,7 @@ layout: home
 title: Micael Silva
 nav: home
 permalink: /
+page_styles: [/library/moon/splash.css]
 meta_description: Personal portfolio and blog of Micael Silva (mykaa) about game development.
 ---
 
