@@ -18,17 +18,10 @@ meta_description: Personal portfolio and blog of Micael Silva (mykaa) about game
 
 <div class="index-section home-now">
   <h2>Now building</h2>
-  <div class="home-card home-feature">
-    <a href="{{ '/moon/' | relative_url }}" aria-label="moon, a game engine"><span class="moon-splash moon-splash-card" data-moon-splash="card" aria-hidden="true"></span></a>
-    <div>
-      <h3>moon</h3>
-      <p>A game engine for 2D and 3D games, written from scratch in C++, with its own editor and renderer.</p>
-      <div class="project-links">
-        <a class="project-link" href="{{ '/moon/' | relative_url }}">Explore moon</a>
-        <a class="project-link" href="{{ site.discord_url }}" target="_blank" rel="noopener">Join the Discord</a>
-      </div>
-    </div>
-  </div>
+  <a class="home-card home-row home-feature" href="{{ '/moon/' | relative_url }}">
+    <span class="moon-splash moon-splash-card" data-moon-splash="card" aria-hidden="true"></span>
+    <span><b>moon</b><small>A game engine for 2D and 3D games, written from scratch in C++, with its own editor and renderer.</small></span>
+  </a>
 </div>
 
 {% assign projects = site.pages | where_exp: "p", "p.path contains 'content/projects/'" | where_exp: "p", "p.name != '_README.md'" | where_exp: "p", "p.name != 'moon.html'" | sort: "date" | reverse %}
