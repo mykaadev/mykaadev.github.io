@@ -9,3 +9,4 @@ _includes/generated/readmes/*.md
 /showcases/
 _generated/plugins/docs/
 /_moon
+/.claude
