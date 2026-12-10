@@ -23,6 +23,7 @@ exclude:
   - content/articles/_README.md
   - content/articles/_articleTemplate.md
   - content/projects/_README.md
+  - resources/images/projects/moon/gallery/README.md
   - .bundle
   - vendor
   - _site

@@ -27,7 +27,7 @@ module Jekyll
       @root = File.join(ENV["MOON_ROOT"] || File.join(site.source, "_moon"), "Engine", "Docs")
       @urls = { "README.md" => "/moon/", "Tour/README.md" => "/moon/tour/" }
       sections = SECTIONS.reject { |section| section["folder"] && pages_of(section).empty? }
-      site.data["moon"] = { "sections" => sections, "images" => [] }
+      site.data["moon"] = { "sections" => sections }
       unless File.directory?(@root)
         Jekyll.logger.warn("[moon_docs] There is no engine at '#{@root}', so its guides and technical pages are left out.")
         return
@@ -133,7 +133,6 @@ module Jekyll
       Dir.glob(File.join(@root, "{Images,Guides/Images,Technical/Images}", "*.{png,jpg,jpeg,gif,svg}")).sort.each do |file|
         folder = File.dirname(file).delete_prefix("#{@root}/")
         @site.static_files << Image.new(@site, @root, folder, File.basename(file))
-        @site.data["moon"]["images"] << "#{folder}/#{File.basename(file)}"
       end
     end
 

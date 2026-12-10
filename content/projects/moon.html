@@ -25,12 +25,17 @@ card: moon-splash
   <a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}">{% include site/moon_phase.html phase=part.phase use="home" %}<span><b>{{ part.title }}</b><small>{{ part.line }}</small></span></a>
   {% endfor %}
 </nav>
-{% assign images = site.data.moon.images %}
-{% if images contains 'Images/MoonlitYard.jpg' and images contains 'Images/Editor.png' and images contains 'Images/Terrain.jpg' %}
-<div class="moon-shots">
-  <img src="{{ '/moon/docs/Images/MoonlitYard.jpg' | relative_url }}" width="1920" height="886" alt="Painted crates, lamps and rocks under moonlight, drawn by moon">
-  <img src="{{ '/moon/docs/Images/Editor.png' | relative_url }}" loading="lazy" width="1920" height="1080" alt="moon's editor with a scene open">
-  <img src="{{ '/moon/docs/Images/Terrain.jpg' | relative_url }}" loading="lazy" width="1920" height="918" alt="Rocky hills at sunset, drawn by moon">
-</div>
+{% comment %} Every picture in resources/images/projects/moon/gallery, in the order of its file name: "06 My picture.jpg" is the sixth, described as "My picture" {% endcomment %}
+{% assign pictures = site.static_files | where_exp: "f", "f.path contains '/projects/moon/gallery/'" | sort: "basename" %}
+{% if pictures.size > 0 %}
+<section class="moon-gallery" data-seconds="6" aria-label="Pictures of moon" aria-roledescription="carousel">
+  <div class="moon-gallery-main">
+    {% for picture in pictures %}
+    {% assign number = picture.basename | split: ' ' | first | append: ' ' %}{% assign digits = number | plus: 0 %}
+    <img src="{{ picture.path | uri_escape | relative_url }}" alt="{% if digits > 0 %}{{ picture.basename | remove_first: number | escape }}{% else %}{{ picture.basename | escape }}{% endif %}"{% if forloop.first %} class="on"{% else %} loading="lazy"{% endif %}>
+    {% endfor %}
+  </div>
+</section>
+<script defer src="{{ '/library/moon/gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 <a class="moon-discord" href="{{ site.discord_url }}" target="_blank" rel="noopener"><img src="{{ '/resources/images/projects/moon/discord.png' | relative_url }}" class="no-zoom" width="1280" height="240" loading="lazy" alt="Join the moon Discord"></a>
