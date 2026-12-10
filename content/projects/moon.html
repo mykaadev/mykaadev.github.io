@@ -16,17 +16,21 @@ opening: true
 card: moon-splash
 ---
 <script>/* The tour was on this page: its old links go to its own */ if (location.hash.length > 1) location.replace("{{ '/moon/tour/' | relative_url }}" + location.hash);</script>
+<div class="moon-intro">
+  <p>moon is a game engine for 2D and 3D games. It comes with its own editor, renderer and physics, and games for it are written in C++. I'm building it to learn how engines work, and to make my own games with it.</p>
+  <p class="moon-quote">&ldquo;Look, not everything needs to be rewritten in Rust, okay?&rdquo; <span>~mykaa</span></p>
+</div>
 <nav class="moon-moons" aria-label="moon">
   {% for part in site.data.moon.sections %}
-  <a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}">{% include site/moon_phase.html phase=part.phase use="home" %}<b>{{ part.title }}</b><span>{{ part.line }}</span></a>
+  <a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}">{% include site/moon_phase.html phase=part.phase use="home" %}<span><b>{{ part.title }}</b><small>{{ part.line }}</small></span></a>
   {% endfor %}
 </nav>
-<a class="moon-discord" href="{{ site.discord_url }}" target="_blank" rel="noopener"><img src="{{ '/resources/images/projects/moon/discord.png' | relative_url }}" class="no-zoom" width="1280" height="240" alt="Join the moon Discord"></a>
 {% assign images = site.data.moon.images %}
-{% if images contains 'Images/MoonlitYard.jpg' %}
-<figure class="moon-shot"><img src="{{ '/moon/docs/Images/MoonlitYard.jpg' | relative_url }}" width="1920" height="886" alt="Painted crates, lamps and rocks under moonlight, drawn by moon"><figcaption>Every picture here is drawn by moon.</figcaption></figure>
-{% endif %}
+{% if images contains 'Images/MoonlitYard.jpg' and images contains 'Images/Editor.png' and images contains 'Images/Terrain.jpg' %}
 <div class="moon-shots">
-{% if images contains 'Images/Editor.png' %}<figure class="moon-shot"><img src="{{ '/moon/docs/Images/Editor.png' | relative_url }}" loading="lazy" width="1920" height="1080" alt="The editor with a scene open"><figcaption>The editor: build a scene, press Play.</figcaption></figure>{% endif %}
-{% if images contains 'Images/Terrain.jpg' %}<figure class="moon-shot"><img src="{{ '/moon/docs/Images/Terrain.jpg' | relative_url }}" loading="lazy" width="1920" height="918" alt="Rocky hills at sunset"><figcaption>Hills from a height map, with scattered rocks.</figcaption></figure>{% endif %}
+  <img src="{{ '/moon/docs/Images/MoonlitYard.jpg' | relative_url }}" width="1920" height="886" alt="Painted crates, lamps and rocks under moonlight, drawn by moon">
+  <img src="{{ '/moon/docs/Images/Editor.png' | relative_url }}" loading="lazy" width="1920" height="1080" alt="moon's editor with a scene open">
+  <img src="{{ '/moon/docs/Images/Terrain.jpg' | relative_url }}" loading="lazy" width="1920" height="918" alt="Rocky hills at sunset, drawn by moon">
 </div>
+{% endif %}
+<a class="moon-discord" href="{{ site.discord_url }}" target="_blank" rel="noopener"><img src="{{ '/resources/images/projects/moon/discord.png' | relative_url }}" class="no-zoom" width="1280" height="240" loading="lazy" alt="Join the moon Discord"></a>
