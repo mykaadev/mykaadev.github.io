@@ -8,9 +8,12 @@
 <link rel="shortcut icon" href="{{ '/resources/images/common/logo_mykaa_handwritten.png' | relative_url }}" sizes="128x128" type="image/png" />
 <link rel="alternate" type="application/rss+xml" title="mykaa RSS feed" href="{{ '/rss.xml' | relative_url }}" />
 
+{% comment %} A page with its own look sets "own_style: true" and brings its own stylesheet {% endcomment %}
+{% unless page.own_style %}
 <link rel="stylesheet" type="text/css" href="{{ '/library/style.css' | relative_url }}?v={{ asset_version }}" />
 <link rel="stylesheet" type="text/css" href="{{ '/library/code.css' | relative_url }}?v={{ asset_version }}" />
 <link rel="stylesheet" type="text/css" href="{{ '/library/font.css' | relative_url }}?v={{ asset_version }}" />
+{% endunless %}
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />

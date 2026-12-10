@@ -15,6 +15,8 @@ meta_description: Personal portfolio and blog of Micael Silva (mykaa) about game
   </div>
 </div>
 
+{% include site/moon_banner.html %}
+
 <div class="index-section">
   <h2>Contact</h2>
   <p>To contact me you can check out the <a href="{{ '/about.html' | relative_url }}">About</a> page.</p>

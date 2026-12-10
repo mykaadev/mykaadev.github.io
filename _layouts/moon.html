@@ -1,0 +1,53 @@
+---
+layout: base
+---
+
+{% assign version = site.time | date: '%s' %}
+<link rel="stylesheet" href="{{ '/library/moon/moon.css' | relative_url }}?v={{ version }}" />
+<link rel="preload" as="fetch" crossorigin href="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}" />
+<script>if(location.hash.length>1)document.documentElement.classList.add('no-intro')</script>
+
+<header class="top">
+  <a class="site" href="{{ '/' | relative_url }}"><img src="{{ '/resources/images/common/logo_mykaa_handwritten.png' | relative_url }}" alt="mykaa" /></a>
+  <nav aria-label="Site">
+    <a href="{{ '/articles/' | relative_url }}">Articles</a>
+    <a href="{{ '/projects/' | relative_url }}">Projects</a>
+    <a href="{{ '/plugins/' | relative_url }}">Plugins</a>
+  </nav>
+</header>
+
+<section class="splash" id="splash">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <img class="ground" alt="A lunar outpost with solar panels, a habitat and a hangar, under a black sky with the Earth in it"
+    src="{{ '/resources/images/projects/moon/outpost-1920.webp' | relative_url }}"
+    srcset="{{ '/resources/images/projects/moon/outpost-1920.webp' | relative_url }} 1920w, {{ '/resources/images/projects/moon/outpost-3200.webp' | relative_url }} 3200w"
+    sizes="max(100vw, 222vh)" width="1920" height="485" fetchpriority="high" />
+  <div class="title">
+    <h1 class="name" aria-label="moon">
+      <svg viewBox="3.32 3.68 17 17" aria-hidden="true">
+        <defs><mask id="phase" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle id="shadow" cx="14.75" cy="9.25" r="7.425" fill="#000"/></mask></defs>
+        <circle class="dark" cx="11.82" cy="12.18" r="8.5"/>
+        <circle class="lit" cx="11.82" cy="12.18" r="8.5" mask="url(#phase)"/>
+      </svg>
+      <span aria-hidden="true"><i>m</i><i>o</i><i>o</i><i>n</i></span>
+    </h1>
+    <p class="say">My own game engine, written from scratch in C++.</p>
+  </div>
+  <a class="go" href="#map">Explore the source</a>
+  <p class="credit">This is Outpost, one of its sample games.</p>
+  <div class="load" aria-hidden="true"><span id="step"></span><div></div></div>
+</section>
+
+<div class="wrap" id="tour">
+  <main id="home">
+    <h2 class="head">How moon works</h2>
+    <p class="lead">Every route starts at main() and ends at the thing you want to understand. Pick one and follow it stop by stop, in the real code. Routes share stops, so you can change line on the way.</p>
+    <p class="fresh" id="fresh"></p>
+    <div class="bar"><input id="q" type="search" placeholder="Find a function, file or topic" aria-label="Find a function, file or topic"><div class="key" id="key"></div></div>
+    <div id="lines"><noscript>The tour needs JavaScript.</noscript></div><ul class="hits" id="hits" hidden></ul>
+    <section class="ue" id="ue"><h2>If you know Unreal</h2><dl id="uel"></dl></section>
+  </main>
+  <main id="route" hidden></main>
+</div>
+
+<script src="{{ '/library/moon/moon.js' | relative_url }}?v={{ version }}" data-tour="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}"></script>
