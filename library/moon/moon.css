@@ -1,0 +1,41 @@
+/* The moon page: the site's own layout in the engine's colors */
+
+/* ---- Colors */
+
+html { background-color: #111317; scrollbar-color: #2b303a #0b0c0f; }
+body { background: #111317; color: #a0a7b4; }
+::-webkit-scrollbar-track { background: #0b0c0f; }
+::-webkit-scrollbar-thumb { background: #2b303a; border-color: #0b0c0f; }
+b, strong { color: #e4e7ec; }
+h2, h3 { color: #86a9f4; }
+hr { border-top-color: #2b303a; }
+
+#main-header a:hover,
+#main-header-text a.header-link-current,
+#main-header-text a.header-link-current:hover,
+#main-header #main-header-icons a:hover { border-color: #86a9f4; }
+#main-header-link { background: radial-gradient(ellipse at top, rgba(134, 169, 244, 0.5) 0%, transparent 75%) !important; }
+#main-header-name #main-logo { border-color: #86a9f4; filter: drop-shadow(8px 8px 6px rgba(134, 169, 244, 0.125)); }
+#main-header-name #main-mykaa-logo { filter: brightness(30%) sepia(100) saturate(3.2) hue-rotate(190deg) brightness(1.9); }
+
+.project-tag { border-color: #2b303a; }
+.project-tag-type { color: #86a9f4; border-color: #86a9f4; }
+.project-meta { border-color: #2b303a; }
+#main-body a:hover:not(.image-portfolio, .blog-link) { color: #86a9f4; border-color: #86a9f4; }
+#main-body a.page-back, #main-body a.page-back:visited { background: #181b21; border-color: #2b303a; color: #e4e7ec; }
+#main-body a.page-back:hover { background: #181b21; border-color: #86a9f4; color: #e4e7ec; }
+#main-footer { background-color: #0b0c0f; color: #6b7280; }
+
+/* ---- Title: the splash, playing */
+
+#page-title-parent.moon-hero { height: 400px; border-color: #86a9f4; background: #111317; overflow: hidden; }
+.moon-hero .moon-splash { position: absolute; inset: 0; }
+/* The splash draws the name; this one is for screen readers */
+#page-title-parent.moon-hero h1 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* While a route is open, the page starts at the route */
+.moon-route #page-title-parent, .moon-route .project-meta { display: none; }
+
+@media only screen and (max-width: 650px) {
+    #page-title-parent.moon-hero { height: 380px; }
+}

@@ -32,3 +32,7 @@
 <meta property="twitter:image" name="twitter:image" content="{{ social_image | absolute_url }}" />
 <meta property="twitter:domain" name="twitter:domain" content="{{ site.url }}" />
 <meta name="twitter:card" content="summary_large_image" />
+
+{% comment %} A page with more stylesheets lists them as "page_styles"; "opening: true" plays the moon splash over the page as it opens {% endcomment %}
+{% for sheet in page.page_styles %}<link rel="stylesheet" type="text/css" href="{{ sheet | relative_url }}?v={{ asset_version }}" />{% endfor %}
+{% if page.opening %}<script data-opening src="{{ '/library/moon/splash.js' | relative_url }}?v={{ asset_version }}"></script>{% endif %}

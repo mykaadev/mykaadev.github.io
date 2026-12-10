@@ -2904,3 +2904,101 @@ proportions of the desktop. Only the parts that need a phone layout get their ow
         min-width: 84px;
     }
 }
+
+/*---------------------------------------------
+Moon banner on the home page: the engine's splash screen, playing
+---------------------------------------------*/
+
+/* The banner comes into view under the introduction */
+#index-about:has(+ .moon-banner) {
+    margin-bottom: 40px;
+}
+
+#main-body a.moon-banner,
+#main-body a.moon-banner:visited {
+    position: relative;
+    display: block;
+    height: 400px;
+    margin-bottom: 64px;
+    overflow: hidden;
+    border: 2px solid #23272f;
+    border-radius: 8px;
+    background: #111317;
+    color: #e4e7ec;
+    box-shadow: 0 0 60px rgba(134, 169, 244, 0.14);
+    transition: border-color ease-in-out 0.2s, box-shadow ease-in-out 0.4s;
+}
+
+#main-body a.moon-banner:hover,
+#main-body a.moon-banner:active {
+    background: #111317;
+    border-color: #f03a6c;
+    color: #e4e7ec;
+    box-shadow: 0 0 80px rgba(134, 169, 244, 0.28);
+}
+
+.moon-banner .moon-splash {
+    position: absolute;
+    inset: 0;
+}
+
+.moon-banner-text {
+    position: absolute;
+    inset: auto 28px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 20px;
+}
+
+.moon-banner-line {
+    display: block;
+    font-size: 18px;
+    color: #e4e7ec;
+}
+
+.moon-banner-status {
+    display: block;
+    min-height: 1.4em;
+    margin-top: 4px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: #858d9b;
+}
+
+.moon-banner-go {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #86a9f4;
+    color: #0d1015;
+    font-weight: 500;
+    transition: background ease-in-out 0.2s;
+}
+
+.moon-banner-go::after {
+    content: " \2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform ease-out 0.2s;
+}
+
+a.moon-banner:hover .moon-banner-go {
+    background: #f03a6c;
+    color: #ffffff;
+}
+
+a.moon-banner:hover .moon-banner-go::after {
+    transform: translateX(5px);
+}
+
+@media only screen and (max-width: 650px) {
+    #main-body a.moon-banner,
+    #main-body a.moon-banner:visited {
+        height: 440px;
+    }
+
+    .moon-splash-banner .mark {
+        bottom: 32%;
+    }
+}
