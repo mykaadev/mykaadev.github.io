@@ -1188,7 +1188,9 @@ blockquote.logo-quote:hover {
     #main-header #main-header-icons {
         position: relative;
         display: block;
-        width: 222px;
+        width: max-content;
+        max-width: 100%;
+        white-space: nowrap;
         top: 96px;
         margin-left: auto;
         margin-right: auto;
@@ -2906,79 +2908,85 @@ proportions of the desktop. Only the parts that need a phone layout get their ow
 }
 
 /*---------------------------------------------
-Moon banner on the home page: the engine's splash screen, playing
+Home page sections
 ---------------------------------------------*/
 
-/* The banner comes into view under the introduction */
-#index-about:has(+ .moon-banner) {
-    margin-bottom: 40px;
+/* A picture on the left, its words on the right */
+.home-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
 }
 
-#main-body a.moon-banner,
-#main-body a.moon-banner:visited {
-    position: relative;
-    display: block;
-    height: 400px;
-    margin-bottom: 64px;
-    overflow: hidden;
-    border: 2px solid #23272f;
-    border-radius: 8px;
-    background: #111317;
-    color: #e4e7ec;
-    box-shadow: 0 0 60px rgba(134, 169, 244, 0.14);
-    transition: border-color ease-in-out 0.2s, box-shadow ease-in-out 0.4s;
-}
-
-#main-body a.moon-banner:hover,
-#main-body a.moon-banner:active {
-    background: #111317;
-    border-color: #f03a6c;
-    color: #e4e7ec;
-    box-shadow: 0 0 80px rgba(134, 169, 244, 0.28);
-}
-
-.moon-banner .moon-splash {
-    position: absolute;
-    inset: 0;
-}
-
-.moon-banner-go {
-    position: absolute;
-    bottom: 26px;
-    left: 50%;
-    translate: -50%;
-    white-space: nowrap;
-    padding: 10px 20px;
-    border-radius: 6px;
-    background: #86a9f4;
-    color: #0d1015;
-    font-weight: 500;
-    transition: background ease-in-out 0.2s;
-}
-
-.moon-banner-go::after {
-    content: " \2192";
-    display: inline-block;
-    margin-left: 8px;
-    transition: transform ease-out 0.2s;
-}
-
-a.moon-banner:hover .moon-banner-go {
-    background: #f03a6c;
+.home-feature h3 {
+    margin: 0 0 8px;
     color: #ffffff;
 }
 
-a.moon-banner:hover .moon-banner-go::after {
-    transform: translateX(5px);
+.home-feature p {
+    margin: 0 0 18px;
+}
+
+.home-now,
+.home-lists {
+    margin-bottom: 40px;
+}
+
+.home-now h2,
+.home-lists h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+/* Projects and articles, side by side */
+.home-lists {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+}
+
+#main-body a.home-row,
+#main-body a.home-row:visited {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #c8c8c8;
+    transition: background 150ms ease-in, border-color 150ms ease-in;
+}
+
+#main-body a.home-row:hover,
+#main-body a.home-row:focus-visible {
+    color: #ffffff;
+    background: #190d0f;
+    border-color: #f03a6c;
+}
+
+.home-row img {
+    flex: none;
+    width: 80px;
+    height: 46px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: none;
+}
+
+.home-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 @media only screen and (max-width: 650px) {
-    #main-body a.moon-banner,
-    #main-body a.moon-banner:visited {
-        height: 440px;
-    }
-
-    .moon-splash-banner .mark {
-        bottom: 32%;
+    .home-feature,
+    .home-lists {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 }
+
