@@ -37,6 +37,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # The moon engine, whose documentation and source tour become pages
+      - name: Get moon
+        uses: actions/checkout@v4
+        with:
+          repository: mykaadev/moon
+          ref: main
+          path: _moon
+          ssh-key: ${{ secrets.MOON_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Write moon's tour
+        # A stop whose text is behind its code is reported, and does not stop the site
+        run: python3 scripts/moon_tour.py --root _moon --out library/moon/tour.json || [ $? -eq 2 ]
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
         uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4

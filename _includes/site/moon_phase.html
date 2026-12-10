@@ -1,0 +1,8 @@
+{% comment %} A moon of the site's three: include.phase is crescent, half or gibbous. Pointing at its link makes it full {% endcomment %}
+{% assign moon_id = include.phase | append: '-' | append: include.use %}
+<svg class="moon-phase moon-phase-{{ include.phase }}" viewBox="0 0 120 120" aria-hidden="true"><defs>
+  <clipPath id="disc-{{ moon_id }}"><circle cx="60" cy="60" r="44"/></clipPath>
+  <radialGradient id="glow-{{ moon_id }}"><stop offset=".55" stop-color="#86a9f4" stop-opacity=".4"/><stop offset="1" stop-color="#86a9f4" stop-opacity="0"/></radialGradient></defs>
+  <circle class="glow" cx="60" cy="60" r="60" fill="url(#glow-{{ moon_id }})"/>
+  <circle cx="60" cy="60" r="44" fill="#86a9f4"/>
+  <g clip-path="url(#disc-{{ moon_id }})"><circle class="shade" cx="60" cy="60" r="46"/></g></svg>

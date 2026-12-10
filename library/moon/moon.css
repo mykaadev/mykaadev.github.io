@@ -36,6 +36,77 @@ hr { border-top-color: #2b303a; }
 /* While a route is open, the page starts at the route */
 .moon-route #page-title-parent, .moon-route .project-meta { display: none; }
 
+/* ---- The three moons: guides, tour and technical */
+
+.moon-phase { display: block; overflow: visible; }
+.moon-phase .shade { fill: #1c212c; transition: transform .5s cubic-bezier(.3, .8, .3, 1); }
+.moon-phase .glow { opacity: .35; transition: opacity .5s; }
+.moon-phase-crescent .shade { transform: translate(20px, -20px); }
+.moon-phase-half .shade { transform: translate(38px, -26px); }
+.moon-phase-gibbous .shade { transform: translate(54px, -38px); }
+a:hover > .moon-phase .shade, a:focus-visible > .moon-phase .shade { transform: translate(76px, -60px); }
+a:hover > .moon-phase .glow, a:focus-visible > .moon-phase .glow { opacity: 1; }
+
+.moon-moons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 40px; }
+#main-body .moon-moons a, #main-body .moon-moons a:visited { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 20px; border: 1px solid transparent; border-radius: 8px; text-align: center; color: #a0a7b4; transition: background .2s, border-color .2s; }
+#main-body .moon-moons a:hover, #main-body .moon-moons a:focus-visible { background: #181b21; border-color: #86a9f4; color: #a0a7b4; }
+.moon-moons .moon-phase { width: 132px; height: 132px; }
+.moon-moons b { font-size: 22px; font-weight: 500; letter-spacing: 1px; color: #e4e7ec; }
+.moon-moons span { font-size: 15px; line-height: 1.5; max-width: 26ch; }
+
+.moon-shot { margin: 0 0 24px; }
+.moon-shot img { display: block; width: 100%; height: auto; border: 1px solid #2b303a; border-radius: 8px; filter: none; }
+.moon-shot figcaption { margin-top: 8px; font-size: 14px; color: #858d9b; }
+.moon-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 12px; }
+.moon-shots img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ---- Guides, tour and technical */
+
+#page-title-parent.moon-section-hero { display: flex; align-items: center; justify-content: center; gap: 28px; height: 230px; padding: 0 20px; box-sizing: border-box; border-color: #86a9f4; background: #111317 radial-gradient(ellipse at 30% 20%, #1a1e26 0, #111317 62%); overflow: hidden; }
+.moon-section-hero .moon-phase { flex: none; width: 120px; height: 120px; }
+#page-title-parent.moon-section-hero h1 { position: static; width: auto; margin: 0; padding: 0; text-align: left; font-size: 44px; line-height: 1.15; color: #e4e7ec; transform: none; inset: auto; }
+#page-title-parent.moon-section-hero p { position: static; margin: 6px 0 0; padding: 0; max-width: 60ch; text-align: left; line-height: 1.4; color: #a0a7b4; }
+
+.moon-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+#main-body .moon-tabs a, #main-body .moon-tabs a:visited { padding: 8px 14px; border: 1px solid transparent; border-radius: 6px; color: #a0a7b4; }
+#main-body .moon-tabs a[aria-current] { border-color: #86a9f4; color: #e4e7ec; }
+
+.moon-pages { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; }
+.moon-pages li { margin: 0; display: flex; }
+#main-body .moon-pages a, #main-body .moon-pages a:visited { flex: 1; display: flex; gap: 14px; padding: 16px 18px; border: 1px solid #2b303a; border-radius: 8px; background: #181b21; color: #a0a7b4; transition: border-color .2s; }
+#main-body .moon-pages a:hover, #main-body .moon-pages a:focus-visible { border-color: #86a9f4; color: #a0a7b4; }
+.moon-pages-number { min-width: 24px; font-size: 22px; line-height: 1.2; color: #86a9f4; }
+.moon-pages b { display: block; font-size: 18px; font-weight: 500; line-height: 1.3; }
+.moon-pages small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+
+.moon-doc h1 { margin: 0 0 16px; padding: 0; color: #e4e7ec; letter-spacing: 1px; }
+.moon-doc h2, .moon-doc h3, .moon-doc h4 { letter-spacing: 1px; scroll-margin-top: 16px; }
+.moon-doc pre { font: 14px/1.55 "JetBrains Mono", monospace; padding: 14px 16px; border: 1px solid #2b303a; border-radius: 8px; background: #181b21; filter: none; }
+.moon-doc .highlight, .moon-doc pre code { background: none; }
+.moon-doc table { display: block; overflow-x: auto; width: 100%; background: #181b21; }
+.moon-doc table thead { position: static; background: #20242c; }
+.moon-doc table th, .moon-doc table td { padding: 10px 14px; border-color: #2b303a; line-height: 1.5; }
+.moon-doc img { display: block; border-color: #2b303a; border-radius: 8px; filter: none; height: auto; }
+.moon-doc blockquote { border-left-color: #86a9f4; }
+
+.moon-next { display: flex; gap: 12px; margin-top: 48px; }
+#main-body .moon-next a, #main-body .moon-next a:visited { flex: 0 1 50%; padding: 14px 18px; border: 1px solid #2b303a; border-radius: 8px; color: #a0a7b4; }
+#main-body .moon-next a.next { margin-left: auto; text-align: right; }
+#main-body .moon-next a:hover { border-color: #86a9f4; }
+.moon-next small, .moon-next b { display: block; }
+
+#main-body a:focus-visible { outline: 2px solid #86a9f4; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .moon-phase .shade, .moon-phase .glow { transition: none; } }
+
 @media only screen and (max-width: 650px) {
+    .moon-moons { grid-template-columns: 1fr; gap: 4px; }
+    #main-body .moon-moons a, #main-body .moon-moons a:visited { display: grid; grid-template-columns: 84px 1fr; column-gap: 16px; row-gap: 2px; padding: 12px; text-align: left; justify-items: start; }
+    .moon-moons .moon-phase { width: 84px; height: 84px; grid-row: 1 / 3; }
+    .moon-moons b { align-self: end; }
+    .moon-moons span { align-self: start; }
+    #page-title-parent.moon-section-hero { height: 170px; gap: 16px; }
+    .moon-section-hero .moon-phase { width: 76px; height: 76px; }
+    #page-title-parent.moon-section-hero h1 { font-size: 30px; }
+
     #page-title-parent.moon-hero { height: 380px; }
 }

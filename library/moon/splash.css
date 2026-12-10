@@ -23,7 +23,6 @@
 .moon-splash .kind::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
 .moon-splash .corner { position: absolute; right: 28px; top: 24px; font-size: .9em; letter-spacing: .02em; color: #858d9b; }
 .moon-splash .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--m) * 12); }
-.moon-splash-banner .mark { bottom: 19%; }
 .moon-splash .mark svg { width: calc(var(--m) * 50); height: calc(var(--m) * 50); flex: none; overflow: visible; }
 .moon-splash .word { display: flex; font-size: calc(var(--m) * 44); font-weight: 600; letter-spacing: -0.02em; line-height: 1; padding-bottom: calc(var(--m) * 5); }
 .moon-splash .word span { display: inline-block; }
@@ -35,5 +34,5 @@
 .moon-splash .track { position: absolute; inset: auto 0 0; height: 3px; background: #1d2027; }
 .moon-splash .track span { display: block; width: 0; height: 100%; background: #86a9f4; box-shadow: 0 0 8px #86a9f4; }
 
-.moon-splash-card .kind, .moon-splash-card .corner, .moon-splash-card .foot, .moon-splash-banner .foot { display: none; }
+.moon-splash-card .kind, .moon-splash-card .corner, .moon-splash-card .foot, .moon-splash-banner .foot, .moon-splash-banner .kind, .moon-splash-banner .corner { display: none; }
 @container (max-width: 480px) { .moon-splash .corner { display: none; } .moon-splash-window .corner { display: block; } }

@@ -1,0 +1,27 @@
+---
+layout: moon_section
+title: Tour
+permalink: /moon/tour/
+nav: projects
+show_contact: false
+hero_include: site/moon_section_hero.html
+section: {id: tour, title: Tour, phase: half, line: "A walk through the engine's real source code, starting at main()."}
+meta_description: "moon is a game engine written from scratch in C++. Follow its real source code, from main() to the pixels on the screen."
+og_title: "A tour of moon, a game engine"
+og_image: /resources/images/projects/moon/card.jpg
+page_styles: [/library/moon/moon.css, /library/moon/splash.css]
+---
+{% assign version = site.time | date: '%s' %}
+<div id="moon-tour" data-tour="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}" data-style="{{ '/library/moon/tour.css' | relative_url }}?v={{ version }}"></div>
+<noscript><p>The tour of the source needs JavaScript.</p></noscript>
+<template id="moon-tour-page">
+  <div id="home">
+    <h2 class="head">How moon works</h2>
+    <p class="lead">Every route starts at main() and ends at one part of the engine. Pick one and follow it through the real code.</p>
+    <p class="fresh" id="fresh"></p>
+    <div class="bar"><input id="q" type="search" placeholder="Find a function, file or topic" aria-label="Find a function, file or topic"><div class="key" id="key"></div></div>
+    <div id="lines"></div><ul class="hits" id="hits" hidden></ul>
+  </div>
+  <div id="route" hidden></div>
+</template>
+<script src="{{ '/library/moon/tour.js' | relative_url }}?v={{ version }}"></script>

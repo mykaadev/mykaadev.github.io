@@ -5,27 +5,27 @@ date: 2026-12-10
 type: Software
 status: WIP
 tech: [C++, CMake, Vulkan]
-summary: "My own game engine, written from scratch in C++, with a guided tour of its source."
+summary: "My own game engine, written from scratch in C++, with guides and a tour of its source."
 hero_include: site/moon_hero.html
 thumbnail: /resources/images/projects/moon/card.jpg
-meta_description: "moon is a game engine written from scratch in C++. Follow its real source code, from main() to the pixels on the screen."
+meta_description: "moon is a game engine written from scratch in C++. Read its guides, look up how it works, and follow its real source code."
 og_title: "moon, a game engine"
 og_image: /resources/images/projects/moon/card.jpg
 page_styles: [/library/moon/moon.css, /library/moon/splash.css]
 opening: true
 card: moon-splash
 ---
-{% assign version = site.time | date: '%s' %}
-<div id="moon-tour" data-tour="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}" data-style="{{ '/library/moon/tour.css' | relative_url }}?v={{ version }}"></div>
-<noscript><p>The tour of the source needs JavaScript.</p></noscript>
-<template id="moon-tour-page">
-  <div id="home">
-    <h2 class="head">How moon works</h2>
-    <p class="lead">Every route starts at main() and ends at one part of the engine. Pick one and follow it through the real code.</p>
-    <p class="fresh" id="fresh"></p>
-    <div class="bar"><input id="q" type="search" placeholder="Find a function, file or topic" aria-label="Find a function, file or topic"><div class="key" id="key"></div></div>
-    <div id="lines"></div><ul class="hits" id="hits" hidden></ul>
-  </div>
-  <div id="route" hidden></div>
-</template>
-<script src="{{ '/library/moon/tour.js' | relative_url }}?v={{ version }}"></script>
+<script>/* The tour was on this page: its old links go to its own */ if (location.hash.length > 1) location.replace("{{ '/moon/tour/' | relative_url }}" + location.hash);</script>
+<nav class="moon-moons" aria-label="moon">
+  {% for part in site.data.moon.sections %}
+  <a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}">{% include site/moon_phase.html phase=part.phase use="home" %}<b>{{ part.title }}</b><span>{{ part.line }}</span></a>
+  {% endfor %}
+</nav>
+{% assign images = site.data.moon.images %}
+{% if images contains 'Images/MoonlitYard.jpg' %}
+<figure class="moon-shot"><img src="{{ '/moon/docs/Images/MoonlitYard.jpg' | relative_url }}" width="1920" height="886" alt="Painted crates, lamps and rocks under moonlight, drawn by moon"><figcaption>Every picture here is drawn by moon.</figcaption></figure>
+{% endif %}
+<div class="moon-shots">
+{% if images contains 'Images/Editor.png' %}<figure class="moon-shot"><img src="{{ '/moon/docs/Images/Editor.png' | relative_url }}" loading="lazy" width="1920" height="1080" alt="The editor with a scene open"><figcaption>The editor: build a scene, press Play.</figcaption></figure>{% endif %}
+{% if images contains 'Images/Terrain.jpg' %}<figure class="moon-shot"><img src="{{ '/moon/docs/Images/Terrain.jpg' | relative_url }}" loading="lazy" width="1920" height="918" alt="Rocky hills at sunset"><figcaption>Hills from a height map, with scattered rocks.</figcaption></figure>{% endif %}
+</div>

@@ -1,0 +1,4 @@
+<div class="project-meta">
+  <div class="project-meta-start">{% if include.up %}{% include site/page_back.html default_label=page.section.title default_url=include.up %}{% else %}{% include site/page_back.html default_label="moon" default_url="/moon/" %}{% endif %}</div>
+  <nav class="moon-tabs" aria-label="moon">{% for part in site.data.moon.sections %}<a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}"{% if part.id == page.section.id %} aria-current="true"{% endif %}>{{ part.title }}</a>{% endfor %}</nav>
+</div>

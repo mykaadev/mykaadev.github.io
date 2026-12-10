@@ -1,0 +1,14 @@
+---
+layout: content_page
+---
+{% assign up = '/moon/' | append: page.section.id | append: '/' %}
+{% include site/moon_nav.html up=up %}
+<article class="article-content moon-doc">
+  <h1>{{ page.title | escape }}</h1>
+{{ content }}
+</article>
+<nav class="moon-next" aria-label="More {{ page.section.title }}">
+  {% if page.previous_doc %}<a href="{{ page.previous_doc.url | relative_url }}"><small>Previous</small><b>{{ page.previous_doc.title | escape }}</b></a>{% endif %}
+  {% if page.next_doc %}<a class="next" href="{{ page.next_doc.url | relative_url }}"><small>Next</small><b>{{ page.next_doc.title | escape }}</b></a>{% endif %}
+</nav>
+<script defer src="{{ '/library/media-zoom.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

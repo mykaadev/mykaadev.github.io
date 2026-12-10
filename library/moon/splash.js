@@ -45,10 +45,7 @@
     var find = function (name) { return host.querySelector(name); };
     var shadow = find(".shadow"), disc = find(".disc"), earthshine = find(".earthshine"), moon = find(".mark svg"), rim = find(".rim"), flare = find(".flare"), wave = find(".wave");
     var foot = find(".foot"), percentText = find(".percent"), track = find(".track"), bar = find(".track span"), comet = find(".comet");
-    var statuses = [find(".status")];
-    if (host.dataset.status) {
-      statuses.push(host.parentNode.querySelector(host.dataset.status));
-    }
+    var statusText = find(".status");
     var letters = host.querySelectorAll(".word span");
     var stars = host.querySelectorAll(".star");
     var flares = host.hasAttribute("data-moon-splash");
@@ -90,11 +87,9 @@
         }
         at += step[1];
       });
-      statuses.forEach(function (element) {
-        if (element.textContent !== status) {
-          element.textContent = status;
-        }
-      });
+      if (statusText.textContent !== status) {
+        statusText.textContent = status;
+      }
       var percent = clamp((t - loadStart) / loadTime) * 100;
       percentText.textContent = Math.floor(percent) + " %";
       bar.style.width = percent + "%";

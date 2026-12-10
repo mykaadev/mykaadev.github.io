@@ -2942,32 +2942,12 @@ Moon banner on the home page: the engine's splash screen, playing
     inset: 0;
 }
 
-.moon-banner-text {
-    position: absolute;
-    inset: auto 28px 26px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 12px 20px;
-}
-
-.moon-banner-line {
-    display: block;
-    font-size: 18px;
-    color: #e4e7ec;
-}
-
-.moon-banner-status {
-    display: block;
-    min-height: 1.4em;
-    margin-top: 4px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 13px;
-    color: #858d9b;
-}
-
 .moon-banner-go {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    translate: -50%;
+    white-space: nowrap;
     padding: 10px 20px;
     border-radius: 6px;
     background: #86a9f4;

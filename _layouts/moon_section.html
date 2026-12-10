@@ -1,0 +1,12 @@
+---
+layout: content_page
+---
+{% include site/moon_nav.html %}
+{% if page.entries %}
+<ol class="moon-pages">
+  {% for entry in page.entries %}
+  <li><a href="{{ entry.url | relative_url }}">{% if entry.number > 0 %}<span class="moon-pages-number">{{ entry.number }}</span>{% endif %}<span><b>{{ entry.title | escape }}</b>{% if entry.line != "" %}<small>{{ entry.line | escape }}</small>{% endif %}</span></a></li>
+  {% endfor %}
+</ol>
+{% endif %}
+{{ content }}
