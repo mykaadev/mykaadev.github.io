@@ -157,8 +157,20 @@
     var rest = 6;
     var close = 0.9;
     var t = 0, last = 0, flaredAt = loadEnd, visible = false;
+    // Under the opening splash it rests, so the two never load at once, and flares as that one goes
+    var covered = document.querySelector(".moon-splash-window") !== null;
+    if (covered) {
+      t = loadEnd;
+    }
     function frame(now) {
       if (!visible) {
+        return;
+      }
+      if (covered) {
+        covered = document.querySelector(".moon-splash-window") !== null;
+        last = now;
+        draw(t, 0, -1);
+        requestAnimationFrame(frame);
         return;
       }
       t += Math.min(0.1, Math.max(0, (now - last) / 1000));
@@ -170,7 +182,7 @@
       draw(t, clamp((t - loadEnd - rest) / close), t - flaredAt);
       requestAnimationFrame(frame);
     }
-    draw(0, 0, -1);
+    draw(t, 0, -1);
     new IntersectionObserver(function (entries) {
       var now = entries[entries.length - 1].isIntersecting;
       if (now && !visible) {
@@ -199,9 +211,14 @@
     });
   }
 
+  function playAll() {
+    document.querySelectorAll("[data-moon-splash]").forEach(playIn);
+  }
+
   if (opening) {
     playOver();
+    document.addEventListener("DOMContentLoaded", playAll);
   } else {
-    document.querySelectorAll("[data-moon-splash]").forEach(playIn);
+    playAll();
   }
 })();

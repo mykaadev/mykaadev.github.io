@@ -9,7 +9,9 @@ layout: base
 
 <div id="header-background-area">
   {% include site/header.html active=page.nav %}
-  {% if hero_image %}
+  {% if page.hero_include %}
+    {% include {{ page.hero_include }} %}
+  {% elsif hero_image %}
     {% include site/hero.html image=hero_image title=hero_title subtitle=hero_subtitle hero_class=page.hero_class %}
   {% endif %}
 </div>
