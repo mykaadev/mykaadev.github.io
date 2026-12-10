@@ -1,0 +1,34 @@
+---
+title: moon
+permalink: /moon/
+date: 2026-12-10
+type: Software
+status: WIP
+tech: [C++, CMake, Vulkan]
+summary: "My own game engine, written from scratch in C++, with a guided tour of its source."
+hero_image: /resources/images/projects/moon/hero.webp
+hero_class: blog-header-image
+hero_title: '<svg viewBox="3.32 3.68 17 17" aria-hidden="true"><path d="M9.50 4.00A8.5 8.5 0 1 0 20.00 14.50A7.425 7.425 0 1 1 9.50 4.00Z"/></svg>moon'
+hero_subtitle: My own game engine, written from scratch in C++.
+thumbnail: /resources/images/projects/moon/card.webp
+meta_description: "moon is a game engine written from scratch in C++. Follow its real source code, from main() to the pixels on the screen."
+og_title: "moon, a game engine"
+og_image: /resources/images/projects/moon/card.jpg
+page_style: /library/moon/moon.css
+page_script: /library/moon/splash.js
+---
+{% assign version = site.time | date: '%s' %}
+<div id="moon-tour" data-tour="{{ '/library/moon/tour.json' | relative_url }}?v={{ version }}" data-style="{{ '/library/moon/tour.css' | relative_url }}?v={{ version }}"></div>
+<noscript><p>The tour of the source needs JavaScript.</p></noscript>
+<template id="moon-tour-page">
+  <div id="home">
+    <h2 class="head">How moon works</h2>
+    <p class="lead">Every route starts at main() and ends at the thing you want to understand. Pick one and follow it stop by stop, in the real code. Routes share stops, so you can change line on the way.</p>
+    <p class="fresh" id="fresh"></p>
+    <div class="bar"><input id="q" type="search" placeholder="Find a function, file or topic" aria-label="Find a function, file or topic"><div class="key" id="key"></div></div>
+    <div id="lines"></div><ul class="hits" id="hits" hidden></ul>
+    <section class="ue" id="ue"><h2>If you know Unreal</h2><dl id="uel"></dl></section>
+  </div>
+  <div id="route" hidden></div>
+</template>
+<script src="{{ '/library/moon/tour.js' | relative_url }}?v={{ version }}"></script>
