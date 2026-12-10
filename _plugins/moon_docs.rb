@@ -101,6 +101,8 @@ module Jekyll
     # The page without its title and its line of next and previous links, which the layout shows
     def body(path)
       text = read(path).sub(/^# .+\n/, "").sub(/^\*\*Guide \d+ of \d+\*\*.*\n/, "")
+      # GitHub's notes and answers to unfold, as this site's Markdown writes them
+      text = text.gsub(/^> \[!(\w+)\]\n> /) { "> **#{Regexp.last_match(1).capitalize}:** " }.gsub(/^<details>$/, '<details markdown="1">')
       fenced = false
       text.each_line.map do |line|
         fenced = !fenced if line.match?(FENCE)
