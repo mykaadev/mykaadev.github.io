@@ -54,6 +54,10 @@ a:hover > .moon-phase .glow, a:focus-visible > .moon-phase .glow { opacity: 1; }
 .moon-moons b { font-size: 22px; font-weight: 500; letter-spacing: 1px; color: #e4e7ec; }
 .moon-moons span { font-size: 15px; line-height: 1.5; max-width: 26ch; }
 
+#main-body a.moon-discord { display: block; max-width: 560px; margin: 0 auto 48px; border: 0; border-radius: 14px; transition: box-shadow .2s; }
+#main-body a.moon-discord:hover { box-shadow: 0 0 40px rgba(134, 169, 244, .35); }
+.moon-discord img { display: block; width: 100%; height: auto; border: 0; filter: none; }
+
 .moon-shot { margin: 0 0 24px; }
 .moon-shot img { display: block; width: 100%; height: auto; border: 1px solid #2b303a; border-radius: 8px; filter: none; }
 .moon-shot figcaption { margin-top: 8px; font-size: 14px; color: #858d9b; }

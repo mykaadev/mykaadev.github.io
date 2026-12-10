@@ -21,6 +21,7 @@ card: moon-splash
   <a href="{{ '/moon/' | append: part.id | append: '/' | relative_url }}">{% include site/moon_phase.html phase=part.phase use="home" %}<b>{{ part.title }}</b><span>{{ part.line }}</span></a>
   {% endfor %}
 </nav>
+<a class="moon-discord" href="{{ site.discord_url }}" target="_blank" rel="noopener"><img src="{{ '/resources/images/projects/moon/discord.png' | relative_url }}" class="no-zoom" width="1280" height="240" alt="Join the moon Discord"></a>
 {% assign images = site.data.moon.images %}
 {% if images contains 'Images/MoonlitYard.jpg' %}
 <figure class="moon-shot"><img src="{{ '/moon/docs/Images/MoonlitYard.jpg' | relative_url }}" width="1920" height="886" alt="Painted crates, lamps and rocks under moonlight, drawn by moon"><figcaption>Every picture here is drawn by moon.</figcaption></figure>
