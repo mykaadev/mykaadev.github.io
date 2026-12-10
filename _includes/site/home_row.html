@@ -1,4 +1,4 @@
-<a class="home-row" href="{{ include.url | relative_url }}">
+<a class="home-card home-row" href="{{ include.url | relative_url }}">
   <img src="{{ include.image | default: '/resources/images/common/unfurl_articles.webp' | relative_url }}"{% if include.fit %} style="object-fit: {{ include.fit }}"{% endif %} alt="" loading="lazy" />
-  <span>{{ include.title }}</span>
+  <span><b>{{ include.title }}</b>{% if include.line %}<small>{{ include.line }}</small>{% endif %}</span>
 </a>

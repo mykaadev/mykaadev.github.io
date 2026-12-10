@@ -18,13 +18,11 @@ meta_description: Personal portfolio and blog of Micael Silva (mykaa) about game
 
 <div class="index-section home-now">
   <h2>Now building</h2>
-  <div class="home-feature">
-    <a class="project-card" href="{{ '/moon/' | relative_url }}" aria-label="moon, a game engine">
-      <span class="project-card-image moon-splash moon-splash-card" data-moon-splash="card" aria-hidden="true"></span>
-    </a>
+  <div class="home-card home-feature">
+    <a href="{{ '/moon/' | relative_url }}" aria-label="moon, a game engine"><span class="moon-splash moon-splash-card" data-moon-splash="card" aria-hidden="true"></span></a>
     <div>
       <h3>moon</h3>
-      <p>A game engine for 2D and 3D games that I'm writing from scratch in C++, with its own editor and renderer. You can read its guides, or take a tour of its source code.</p>
+      <p>A game engine for 2D and 3D games, written from scratch in C++, with its own editor and renderer.</p>
       <div class="project-links">
         <a class="project-link" href="{{ '/moon/' | relative_url }}">Explore moon</a>
         <a class="project-link" href="{{ site.discord_url }}" target="_blank" rel="noopener">Join the Discord</a>
@@ -38,12 +36,12 @@ meta_description: Personal portfolio and blog of Micael Silva (mykaa) about game
 <div class="index-section home-lists">
   <div>
     <div class="home-head"><h2>Projects</h2><a href="{{ '/projects/' | relative_url }}">All</a></div>
-    {% for item in projects limit: 2 %}{% include site/home_row.html url=item.url title=item.title image=item.thumbnail %}{% endfor %}
-    {% include site/home_row.html url="/plugins/" title="Plugin vault" image="/resources/images/common/NSVault.png" fit="contain" %}
+    {% for item in projects limit: 2 %}{% include site/home_row.html url=item.url title=item.title image=item.thumbnail line=item.summary %}{% endfor %}
+    {% include site/home_row.html url="/plugins/" title="Plugin vault" image="/resources/images/common/NSVault.png" line="Plugins for Unreal Engine, to help other devs." fit="contain" %}
   </div>
   <div>
     <div class="home-head"><h2>Articles</h2><a href="{{ '/articles/' | relative_url }}">All</a></div>
-    {% for item in articles limit: 3 %}{% include site/home_row.html url=item.url title=item.title image=item.thumbnail %}{% endfor %}
+    {% for item in articles limit: 3 %}{% include site/home_row.html url=item.url title=item.title image=item.thumbnail line=item.summary %}{% endfor %}
   </div>
 </div>
 

@@ -2911,21 +2911,47 @@ proportions of the desktop. Only the parts that need a phone layout get their ow
 Home page sections
 ---------------------------------------------*/
 
-/* A picture on the left, its words on the right */
-.home-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
+#index-about:has(+ .home-now) {
+    margin-bottom: 48px;
+}
+
+/* Every card is a 16:9 picture on the left and its words on the right */
+.home-card {
+    display: flex;
     align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(10, 10, 10, 0.34);
+}
+
+#main-body .home-feature > a {
+    flex: none;
+    border: 0;
+    width: 36%;
+    aspect-ratio: 16 / 9;
+}
+
+.home-feature .moon-splash {
+    width: 100%;
+    height: 100%;
+}
+
+.home-feature .track {
+    display: none;
+}
+
+.home-feature > div {
+    padding: 12px 24px;
 }
 
 .home-feature h3 {
-    margin: 0 0 8px;
+    margin: 0 0 4px;
     color: #ffffff;
 }
 
 .home-feature p {
-    margin: 0 0 18px;
+    margin: 0 0 14px;
 }
 
 .home-now,
@@ -2943,36 +2969,52 @@ Home page sections
 .home-lists {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
+    gap: 24px;
 }
 
 #main-body a.home-row,
 #main-body a.home-row:visited {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 6px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    color: #c8c8c8;
-    transition: background 150ms ease-in, border-color 150ms ease-in;
+    height: 92px;
+    margin-bottom: 10px;
+    color: #989898;
+    transition: border-color 150ms ease-in;
 }
 
 #main-body a.home-row:hover,
 #main-body a.home-row:focus-visible {
-    color: #ffffff;
-    background: #190d0f;
     border-color: #f03a6c;
 }
 
 .home-row img {
     flex: none;
-    width: 80px;
-    height: 46px;
+    width: 36%;
+    height: 100%;
     margin: 0;
     object-fit: cover;
-    border-radius: 4px;
+    border: 0;
     filter: none;
+}
+
+.home-row span {
+    padding: 0 16px;
+}
+
+.home-row b {
+    display: block;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.home-row small {
+    display: -webkit-box;
+    margin-top: 3px;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .home-head {
@@ -2983,10 +3025,22 @@ Home page sections
 }
 
 @media only screen and (max-width: 650px) {
-    .home-feature,
     .home-lists {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
+    }
+
+    .home-feature {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #main-body .home-feature > a {
+        width: 100%;
+        aspect-ratio: 5 / 2;
+    }
+
+    .home-feature > div {
+        padding: 14px 16px 16px;
     }
 }
 
