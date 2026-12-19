@@ -114,6 +114,7 @@ module Jekyll
       # A link's words can hold code, so a piece of text can end in the middle of it
       text.gsub(LINK) { "#{Regexp.last_match(1)}[#{Regexp.last_match(2)}](#{target(Regexp.last_match(3), path)})" }
           .gsub(/\A([^\[]*\])\(([^)\s]+)\)/) { "#{Regexp.last_match(1)}(#{target(Regexp.last_match(2), path)})" }
+          .gsub(/(<img\b[^>]*?\bsrc=")([^"]+)(")/) { "#{Regexp.last_match(1)}#{target(Regexp.last_match(2), path)}#{Regexp.last_match(3)}" }
     end
 
     # Where a link of a page goes on the site: another page, a picture, or the file on GitHub
