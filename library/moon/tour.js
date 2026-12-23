@@ -11,6 +11,8 @@ Promise.all([fetch(host.dataset.tour).then(r=>{if(!r.ok)throw r.status;return r.
 function tour(D){
 const R={};D.routes.forEach(r=>R[r.id]=r);
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// A text's `code`, **bold** and [links](/where)
+const rich=t=>esc(t).split(/(`[^`]+`)/).map(p=>p[0]==='`'?`<code>${p.slice(1,-1)}</code>`:p).join('').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(((?:\/|#)[^)\s"]*)\)/g,'<a href="$2">$1</a>');
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('moon-tour')||'[]'))}catch{}
 const keep=()=>{try{localStorage.setItem('moon-tour',JSON.stringify([...done]))}catch{}};
 const count=r=>r.p.filter(x=>done.has(x)).length;
@@ -33,8 +35,8 @@ Object.entries(D.stops).forEach(([k,s])=>{const inC=s.c&&s.c.replace(/<[^>]+>/g,
 $('hits').innerHTML=h.slice(0,40).map(x=>`<li><a href="#${x[0].id}" data-s="${x[1]}"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></a></li>`).join('')||'<li>Nothing on the tour matches that.</li>'};
 let goal='',obs,cur=null,moved=false,from=false;
 function route(r){cur=r;host.style.setProperty('--lc',`var(--${r.f})`);
-const el=$('route');el.innerHTML=`<a class="back" href="#map">← All routes</a><h1 tabindex="-1">${r.t}</h1><p class="lead">${r.x}</p><div class="rt"><ol class="rail">${r.p.map(k=>`<li data-k="${k}" class="${done.has(k)?'done':''}"><a href="#${r.id}" data-s="${k}">${esc(D.stops[k].t)}</a></li>`).join('')}</ol><div>${r.p.map(k=>{const s=D.stops[k];
-return`<section class="stop" id="s-${k}" data-k="${k}"><h2>${esc(s.t)}</h2>${s.x.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}${s.f?`<div class="src"><span>${s.f}:${s.n}</span><button data-copy="${s.f}:${s.n}">Copy path</button></div><pre tabindex="0" aria-label="Code"><code>${s.c}</code></pre>`:''}<div class="ft"><button class="got" data-got="${k}" aria-pressed="${done.has(k)}">Mark as read</button></div></section>`}).join('')}<div class="try"><a class="back" href="#map">← All routes</a></div></div></div>`;
+const el=$('route');el.innerHTML=`<a class="back" href="#map">← All routes</a><h1 tabindex="-1">${r.t}</h1><p class="lead">${rich(r.x)}</p><div class="rt"><ol class="rail">${r.p.map(k=>`<li data-k="${k}" class="${done.has(k)?'done':''}"><a href="#${r.id}" data-s="${k}">${esc(D.stops[k].t)}</a></li>`).join('')}</ol><div>${r.p.map(k=>{const s=D.stops[k];
+return`<section class="stop" id="s-${k}" data-k="${k}"><h2>${esc(s.t)}</h2>${s.x.split('\n\n').map(p=>`<p>${rich(p)}</p>`).join('')}${s.f?`<div class="src"><span>${s.f}:${s.n}</span><button data-copy="${s.f}:${s.n}">Copy path</button></div><pre tabindex="0" aria-label="Code"><code>${s.c}</code></pre>`:''}<div class="ft"><button class="got" data-got="${k}" aria-pressed="${done.has(k)}">Mark as read</button></div></section>`}).join('')}<div class="try"><a class="back" href="#map">← All routes</a></div></div></div>`;
 obs&&obs.disconnect();obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.dataset.k)}),{rootMargin:'-15% 0px -75% 0px'});el.querySelectorAll('.stop').forEach(x=>obs.observe(x))}
 function mark(k){const rail=root.querySelector('.rail');rail.querySelectorAll('li').forEach(li=>{const a=li.firstChild;if(li.dataset.k===k){a.setAttribute('aria-current','step');if(rail.scrollHeight>rail.clientHeight)rail.scrollTop=li.offsetTop-rail.offsetTop-rail.clientHeight/2}else a.removeAttribute('aria-current')})}
 function show(){const r=R[location.hash.slice(1)];document.documentElement.classList.toggle('moon-route',!!r);$('home').hidden=!!r;$('route').hidden=!r;if(r){route(r);const t=goal&&$('s-'+goal);goal='';if(t)t.scrollIntoView({behavior:'instant'});else{scrollTo({top:0,behavior:'instant'});$('route').querySelector('h1').focus({preventScroll:true})}}else{cur=null;map();if(location.hash==='#map')root.querySelector('.head').scrollIntoView({behavior:moved&&!from?'smooth':'instant'});else if(moved)scrollTo({top:0})}from=!!r;moved=true}

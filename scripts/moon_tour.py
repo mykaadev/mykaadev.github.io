@@ -110,6 +110,19 @@ class Source:
         return sorted(n for n in names if re.match(r'\d\d-.*\.md$', n))
 
 
+def on_the_site(text, by_page):
+    """Returns text with its links to other pages of the documentation as addresses of the site"""
+    def address(link):
+        folder, page, anchor = link.groups()
+        if not folder:
+            return f'](#{by_page[page]})' if page in by_page else link.group()
+        slug = re.sub(r'^\d+-', '', page[:-len('.md')])
+        for between in (r'([a-z0-9])([A-Z][a-z])', r'([a-z])([A-Z])', r'([A-Z])([A-Z][a-z])'):
+            slug = re.sub(between, r'\1-\2', slug)
+        return f'](/moon/{folder.lower()}/{slug.lower()}/{anchor or ""})'
+    return re.sub(r'\]\((?:\.\./(Guides|Technical)/)?([\w-]+\.md)(#[\w-]+)?\)', address, text)
+
+
 def read_pages(source):
     """Returns the stops by id, the routes, and the map's rows"""
     stops, routes, by_page = {}, [], {}
@@ -131,6 +144,9 @@ def read_pages(source):
                 stops[stop['id']] = dict(stop, title=found.group(1).strip(), text=text, page=page)
         routes.append(dict(id=route['id'], t=title[2:], f=route['family'], s=subtitle.strip('*'),
             x=' '.join(summary.split()), p=path))
+    for part in [*stops.values(), *routes]:
+        key = 'text' if 'text' in part else 'x'
+        part[key] = on_the_site(part[key], by_page)
     trunk = []
     for row in re.findall(r'^\| (.+?) \| (.+?) \| (\[.+) \|$', source.read(FOLDER + 'README.md'), re.MULTILINE):
         trunk.append([row[0], row[1], [by_page[p] for p in re.findall(r'\]\(([^)]+)\)', row[2]) if p in by_page]])
